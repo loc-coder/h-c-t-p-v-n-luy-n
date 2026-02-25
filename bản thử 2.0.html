@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRANG CHỦ</title>
+
+<style>
+
+.region{
+padding:60px;
+border-style:solid;
+margin:0px;
+
+}
+
+.header{
+background-image:url("ảnh 3.jpg");
+background-size:cover;
+background-position:center;
+font-family:Arial;
+font-size:100px;
+}
+
+/* MENU */
+.menu{
+	background: #1e293b;
+padding:15px;
+position:relative;
+}
+
+.menu a{
+border-bottom: 1px solid #334155;
+text-decoration:none;
+margin:20px;
+font-size:18px;
+pointer-events:none;
+}
+
+.menu a.home{
+color:white;
+pointer-events:auto;
+}
+
+.menu a.active{
+color:white;
+pointer-events:auto;
+}
+
+.menu a:hover{
+ color: #38bdf8;
+}
+
+
+.account{
+position:absolute;
+right:20px;
+top:8px;
+}
+
+.icon{
+width:40px;
+cursor:pointer;
+}
+
+.dropdown{
+display:none;
+position:absolute;
+right:0;
+top:45px;
+background:white;
+border:1px solid gray;
+min-width:170px;
+box-shadow:0 4px 10px rgba(0,0,0,0.3);
+}
+
+.dropdown div{
+padding:12px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.dropdown div:hover{
+background:#184785;
+color:white;
+padding-left:20px;
+}
+
+
+.form-box{
+display:none;
+position:fixed;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+background:white;
+padding:20px;
+border:1px solid gray;
+box-shadow:0 0 10px gray;
+text-align:center;
+}
+
+.form-box input{
+display:block;
+margin:10px;
+padding:8px;
+width:220px;
+}
+
+.form-box button{
+padding:8px 15px;
+margin:5px;
+cursor:pointer;
+}
+
+
+.content{
+height:925px;
+background-image:url("anhnen2.jpg");
+background-size:cover;
+p{ color:whitesmoke; font-size:20px }
+h2{ color:whitesmoke; font-size:25px }
+
+}
+
+.list{
+text-align:center;
+}
+
+.item{
+width:30%;
+height:300px;
+display:inline-block;
+margin:1%;
+ background: #1e293b;
+    color: #e2e8f0;
+    border: 1px solid #334155;padding-top:40px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+
+transition:0.3s;
+font-family: arial;
+font-size: 20px;
+}
+
+.item:hover{
+transform:translateY(-8px);
+}
+
+.footer{
+background: #020617;
+    color: #94a3b8;
+    p{color: white;}
+}
+.footer-column{
+    display: inline-block;
+    width: 22%;
+    vertical-align: top;
+    margin: 1%;
+}
+
+/* tiêu đề */
+.footer-column h3{
+    color: white;
+    margin-bottom: 15px;
+}
+
+/* link */
+.footer-column a{
+    color: #dbeafe;
+    text-decoration: none;
+    line-height: 28px;
+}
+
+/* hover */
+.footer-column a:hover{
+    color: white;
+    padding-left: 5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="header region">
+KHO TÀI LIỆU.NET
+</div>
+
+<div class="menu">
+
+<a href="file:///C:/Users/LOC/OneDrive/Desktop/b%E1%BA%A3n%20th%E1%BB%AD%202.0.html"> TRANG CHỦ</a>
+	<a href="file:///C:/Users/LOC/OneDrive/Desktop/CHINH%20PH%E1%BB%A4C%20KI%E1%BA%BEN%20TH%E1%BB%A8C%2010.html"> CHINH PHỤC KIẾN THỨC 10</a>
+	<a href="file:///C:/Users/LOC/OneDrive/Desktop/CHINH%20PH%E1%BB%A4C%20KI%E1%BA%BEN%20TH%E1%BB%A8C%2011.html"> CHINH PHỤC KIẾN THỨC 11</a>
+	<a href="file:///C:/Users/LOC/OneDrive/Desktop/CHINH%20PH%E1%BB%A4C%20KI%E1%BA%BEN%20TH%E1%BB%A8C%2012.html"> CHINH PHỤC KIẾN THỨC 12</a>
+	<a href="file:///C:/Users/LOC/OneDrive/Desktop/V-SAT.html"> TỔNG ÔN V-SAT</a>
+	<a href="file:///C:/Users/LOC/OneDrive/Desktop/THPTQG.html"> TỔNG ÔN THPTQG</a>
+
+<div class="account">
+
+<img src="icon1.png" class="icon" onclick="toggleMenu()">
+
+<div class="dropdown" id="dropdown">
+
+<div onclick="openLogin()">Login</div>
+
+<div onclick="openRegister()">Create account</div>
+
+<div onclick="logout()">Log out</div>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- LOGIN FORM -->
+<div class="form-box" id="loginForm">
+
+<h3>Đăng nhập</h3>
+
+<input type="text" id="loginUser" placeholder="Tên đăng nhập">
+
+<input type="password" id="loginPass" placeholder="Mật khẩu">
+
+<button onclick="login()">Đăng nhập</button>
+
+<button onclick="closeForm()">Đóng</button>
+
+<p id="loginMsg"></p>
+
+</div>
+
+
+<!-- REGISTER FORM -->
+<div class="form-box" id="registerForm">
+
+<h3>Tạo tài khoản</h3>
+
+<input type="text" id="regUser" placeholder="Tên tài khoản">
+
+<input type="password" id="regPass" placeholder="Mật khẩu">
+
+<button onclick="register()">Tạo</button>
+
+<button onclick="closeForm()">Đóng</button>
+
+<p id="regMsg"></p>
+
+</div>
+
+
+<div class="content region">
+
+<div class="list">
+
+<div class="item">
+Lê Tấn Lộc<br> <br>Viết code
+</div>
+
+<div class="item">
+Phan Trương Thanh Học<br><br>Tìm nội dung
+</div>
+
+<div class="item">
+Trương Quốc Minh<br><br>Xây dựng ý tưởng
+</div>
+<h2> Xin chào! rất vui khi bạn đã đến với trang web của chúng tôi hãy để chúng tôi giúp bạn học tập hiệu quả hơn nhé!</h2>
+<p>Trang web cung cấp tài liệu học tập và ôn thi theo Chương trình Giáo dục phổ thông 2018 được xây dựng với mục tiêu trở thành một nguồn tài nguyên học tập toàn diện, hiện đại và dễ tiếp cận dành cho học sinh trung học phổ thông trên toàn quốc. Trong bối cảnh chương trình giáo dục mới chú trọng phát triển năng lực, tư duy và khả năng vận dụng kiến thức vào thực tiễn, việc tiếp cận các tài liệu học tập phù hợp, chính xác và được chọn lọc kỹ càng đóng vai trò vô cùng quan trọng. Trang web ra đời nhằm hỗ trợ học sinh trong quá trình học tập, ôn luyện và chuẩn bị cho các kỳ kiểm tra, kỳ thi quan trọng như kiểm tra định kỳ, thi học kỳ, kỳ thi tốt nghiệp trung học phổ thông và các kỳ thi đánh giá năng lực.
+
+Nội dung trên trang web được xây dựng bám sát theo cấu trúc và định hướng của Chương trình Giáo dục phổ thông 2018, đảm bảo tính chính xác, khoa học và phù hợp với chương trình học hiện hành. Các tài liệu được phân chia rõ ràng theo từng khối lớp như lớp 10, lớp 11 và lớp 12, giúp học sinh dễ dàng tìm kiếm và lựa chọn nội dung phù hợp với nhu cầu học tập của mình. Mỗi môn học đều được cung cấp đầy đủ các dạng tài liệu như tóm tắt lý thuyết, bài tập vận dụng, đề kiểm tra, đề ôn luyện và đề thi thử. Các tài liệu này không chỉ giúp học sinh củng cố kiến thức đã học trên lớp mà còn giúp rèn luyện kỹ năng làm bài, phát triển tư duy logic và nâng cao khả năng giải quyết vấn đề.
+
+Bên cạnh đó, trang web còn cung cấp các bộ đề ôn tập được thiết kế theo cấu trúc đề thi mới, giúp học sinh làm quen với dạng đề và áp lực thời gian khi làm bài. Điều này góp phần nâng cao sự tự tin và khả năng đạt kết quả tốt trong các kỳ thi chính thức. Các tài liệu trên trang web được chọn lọc và tổng hợp từ nhiều nguồn đáng tin cậy, đồng thời được kiểm tra kỹ lưỡng trước khi đăng tải nhằm đảm bảo chất lượng và độ chính xác cao.
+
+Giao diện của trang web được thiết kế đơn giản, thân thiện và dễ sử dụng, phù hợp với mọi đối tượng học sinh. Người dùng có thể dễ dàng truy cập, tìm kiếm và sử dụng tài liệu chỉ với vài thao tác đơn giản. Trang web cũng được tối ưu hóa để có thể hoạt động tốt trên nhiều thiết bị khác nhau như máy tính, máy tính bảng và điện thoại di động, giúp học sinh có thể học tập mọi lúc, mọi nơi.
+
+Ngoài việc cung cấp tài liệu học tập, trang web còn hướng đến việc xây dựng một môi trường hỗ trợ học tập hiệu quả, nơi học sinh có thể chủ động ôn luyện, củng cố kiến thức và nâng cao năng lực học tập của mình. Với sự đầu tư nghiêm túc về nội dung và thiết kế, trang web không chỉ là một kho tài liệu mà còn là một công cụ hỗ trợ học tập hữu ích, góp phần giúp học sinh thích nghi tốt với chương trình giáo dục mới và đạt được kết quả cao trong học tập cũng như trong các kỳ thi quan trọng.</p>
+
+
+</div>
+
+</div>
+
+
+<div class="footer region">
+	<div class="footer-column">
+<h3>Thông tin liên hệ</h3>
+<p>Hotline: 0399739894<br>
+locl87559@gmail.com<br>
+phantruongthanhhoc2008@gmail.com</p>
+</div>
+<div class="footer-column">
+	<h3>Đơn vị thực hiện</h3>
+	<p> tổ nhóm 3 thành viên lớp của 12tn9</p>
+</div>
+
+
+<script>
+
+/* mở menu */
+function toggleMenu(){
+
+var m=document.getElementById("dropdown");
+
+m.style.display=(m.style.display=="block")?"none":"block";
+
+}
+
+/* mở form */
+function openLogin(){
+
+closeForm();
+loginForm.style.display="block";
+
+}
+
+function openRegister(){
+
+closeForm();
+registerForm.style.display="block";
+
+}
+
+/* đóng form */
+function closeForm(){
+
+loginForm.style.display="none";
+registerForm.style.display="none";
+
+}
+
+/* tạo tài khoản */
+function register(){
+
+var user=regUser.value;
+var pass=regPass.value;
+
+localStorage.setItem("user",user);
+localStorage.setItem("pass",pass);
+
+regMsg.innerHTML="Tạo tài khoản thành công";
+
+}
+
+/* đăng nhập */
+function login(){
+
+var user=loginUser.value;
+var pass=loginPass.value;
+
+if(user==localStorage.getItem("user") &&
+pass==localStorage.getItem("pass")){
+
+loginMsg.innerHTML="Đăng nhập thành công";
+
+localStorage.setItem("loggedIn","true");
+
+unlockMenu();
+
+}
+else{
+
+loginMsg.innerHTML="Sai tài khoản";
+
+}
+
+}
+
+/* mở khóa menu */
+function unlockMenu(){
+
+var links=document.querySelectorAll(".menu a");
+
+for(var i=0;i<links.length;i++){
+
+links[i].classList.add("active");
+
+}
+
+}
+
+/* logout */
+function logout(){
+
+if(confirm("Bạn muốn log out?")){
+
+localStorage.setItem("loggedIn","false");
+
+var links=document.querySelectorAll(".menu a");
+
+for(var i=1;i<links.length;i++){
+
+links[i].classList.remove("active");
+
+}
+
+alert("Đã đăng xuất");
+
+}
+
+}
+
+/* kiểm tra trạng thái khi load */
+if(localStorage.getItem("loggedIn")=="true"){
+
+unlockMenu();
+
+}
+
+</script>
+
+</body>
+</html>
